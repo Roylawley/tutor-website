@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>สมัครเรียน - ติวภาษาจีน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Thai',sans-serif;}
+    body{background:#f7f4f3;color:#222;}
+    a{text-decoration:none;color:inherit;}
+    .container{width:90%;max-width:1200px;margin:auto;}
+
+    /* ===== NAVBAR ===== */
+    nav{background:#fff;padding:18px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+    .nav-wrapper{display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:34px;font-weight:800;color:#e50000;}
+    .menu{display:flex;gap:35px;align-items:center;}
+    .menu a{font-size:15px;font-weight:500;}
+    .menu a:hover{color:#e50000;}
+    .btn{background:#e50000;color:#fff;padding:12px 26px;border-radius:40px;font-weight:700;display:inline-block;transition:.3s;}
+    .btn:hover{background:#c60000;transform:scale(1.03);}
+    .btn-outline{border:2px solid #e50000;color:#e50000;padding:10px 24px;border-radius:40px;font-weight:700;transition:.3s;}
+    .btn-outline:hover{background:#e50000;color:white;}
+
+    /* ===== HAMBURGER ===== */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;}
+    .hamburger span{display:block;width:25px;height:3px;background:#333;border-radius:3px;transition:0.3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+    .mobile-menu{display:none;flex-direction:column;background:white;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s ease;box-shadow:0 4px 10px rgba(0,0,0,0.08);}
+    .mobile-menu.open{max-height:400px;padding:10px 0 20px;}
+    .mobile-menu a{padding:14px 24px;font-size:16px;font-weight:500;border-bottom:1px solid #f0e8e8;display:block;}
+    .mobile-menu a:hover{color:#e50000;background:#fff5f5;}
+    .mobile-menu .btn{margin:16px 24px 0;text-align:center;display:block;}
+
+    /* ===== HERO ===== */
+    .hero{padding:60px 0;}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+    .hero h1{font-size:56px;line-height:1.2;margin-bottom:20px;}
+    .hero h1 span{color:#e50000;}
+    .hero p{color:#666;font-size:18px;margin-bottom:30px;}
+    .stats{display:flex;gap:40px;margin:30px 0;flex-wrap:wrap;}
+    .stat h3{font-size:30px;color:#e50000;}
+    .stat p{color:#666;font-size:14px;}
+    .hero-btns{display:flex;gap:18px;margin-top:25px;}
+    .hero img{width:100%;border-radius:24px;object-fit:cover;height:480px;box-shadow:0 15px 40px rgba(0,0,0,0.12);}
+
+    /* ===== CARDS ===== */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:40px;}
+    .card{background:#fff;padding:28px;border-radius:22px;box-shadow:0 5px 20px rgba(0,0,0,.05);border:2px solid transparent;transition:0.3s;}
+    .card:hover{border-color:#e50000;transform:translateY(-4px);}
+    .card h3{margin-bottom:10px;color:#e50000;}
+    .card p{color:#666;line-height:1.7;}
+
+    /* ===== TABLE ===== */
+    .section-title{font-size:42px;margin:70px 0 25px;}
+    .section-title span{color:#e50000;}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+    th{background:#e50000;color:#fff;padding:18px;font-size:18px;}
+    td{padding:20px;border-bottom:1px solid #eee;text-align:center;color:#444;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:#fff5f5;}
+
+    /* ===== FORM ===== */
+    .form-section{display:grid;grid-template-columns:2fr 1fr;gap:30px;margin-top:40px;}
+    .form-box,.why-box{background:#fff;padding:36px;border-radius:22px;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+    .form-box h3{font-size:22px;margin-bottom:24px;color:#222;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;}
+    .form-group label{font-size:13px;font-weight:600;color:#555;}
+    input,select,textarea{
+      width:100%;padding:14px 16px;
+      border:1.5px solid #e0e0e0;border-radius:12px;
+      outline:none;font-size:15px;
+      font-family:'Noto Sans Thai',sans-serif;
+      transition:border-color 0.2s;
+      background:#fafafa;
+    }
+    input:focus,select:focus,textarea:focus{border-color:#e50000;background:#fff;}
+    textarea{min-height:130px;resize:none;grid-column:1/3;}
+    .full-width{grid-column:1/3;}
+    .checkbox{margin:22px 0 18px;display:flex;align-items:center;gap:10px;font-size:14px;color:#555;}
+    .checkbox input{width:18px;height:18px;accent-color:#e50000;}
+    .submit-btn{
+      width:100%;border:none;cursor:pointer;
+      font-size:18px;padding:16px;
+      border-radius:14px;font-weight:700;
+      background:#e50000;color:white;
+      transition:0.3s;letter-spacing:0.5px;
+    }
+    .submit-btn:hover{background:#c60000;transform:scale(1.02);}
+
+    /* WHY BOX */
+    .why-box h2{font-size:22px;margin-bottom:20px;}
+    .why-list{display:flex;flex-direction:column;gap:20px;margin-top:10px;}
+    .why-item{display:flex;gap:15px;align-items:flex-start;}
+    .why-icon{width:46px;height:46px;min-width:46px;border-radius:50%;background:#ffecec;color:#e50000;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:18px;}
+    .why-item h4{margin-bottom:4px;font-size:15px;}
+    .why-item p{color:#666;font-size:14px;line-height:1.6;}
+
+    /* ===== REVIEWS ===== */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:35px;}
+    .review{background:#fff;padding:25px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+    .review-top{display:flex;align-items:center;gap:15px;margin-bottom:15px;}
+    .review img{width:60px;height:60px;border-radius:50%;object-fit:cover;}
+    .review p{color:#555;line-height:1.8;}
+    .stars{color:#ffb400;margin-top:4px;}
+
+    /* ===== FOOTER ===== */
+    footer{background:#e50000;color:#fff;margin-top:80px;padding:60px 0 30px;}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;}
+    footer h3{margin-bottom:18px;}
+    footer p,footer a{color:#fff;opacity:.95;line-height:2;}
+    .copyright{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);}
+
+    /* ===== FLOAT BUTTONS ===== */
+    .floating-buttons{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:12px;z-index:999;align-items:center;}
+    .float-btn{width:56px;height:56px;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.2);transition:.3s;}
+    .float-btn:hover{transform:scale(1.1);}
+    .float-btn.line{background:#06c755;}
+
+    /* ===== BACK TO TOP ===== */
+    .back-top{
+      width:44px;height:44px;border-radius:50%;
+      background:white;color:#e50000;
+      display:flex;align-items:center;justify-content:center;
+      font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      opacity:0;pointer-events:none;
+      transition:opacity 0.3s,transform 0.3s;
+      cursor:pointer;border:2px solid #e50000;
+      transform:scale(0.8);
+    }
+    .back-top.visible{opacity:1;pointer-events:auto;transform:scale(1);}
+    .back-top:hover{background:#e50000;color:white;}
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.6s ease,transform 0.6s ease;}
+    .fade-up.visible{opacity:1;transform:translateY(0);}
+    .cards .card:nth-child(1){transition-delay:0s;}
+    .cards .card:nth-child(2){transition-delay:0.1s;}
+    .cards .card:nth-child(3){transition-delay:0.2s;}
+    .reviews .review:nth-child(1){transition-delay:0s;}
+    .reviews .review:nth-child(2){transition-delay:0.12s;}
+    .reviews .review:nth-child(3){transition-delay:0.24s;}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:992px){
+      .hamburger{display:flex;}
+      .menu{display:none;}
+      .mobile-menu{display:flex;}
+      .hero-grid,.form-section,.cards,.reviews,.footer-grid{grid-template-columns:1fr;}
+      .hero h1{font-size:40px;}
+      .form-grid{grid-template-columns:1fr;}
+      textarea,.full-width{grid-column:auto;}
+      .section-title{font-size:32px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container nav-wrapper">
+      <div class="logo">ติวภาษาจีน</div>
+      <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="course.html">คอร์สเรียน</a>
+        <a href="review.html">รีวิว</a>
+        <a href="contact.html">ติดต่อ</a>
+        <a href="register.html" class="btn">สมัครเรียน</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="เปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">หน้าแรก</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="course.html">คอร์สเรียน</a>
+      <a href="review.html">รีวิว</a>
+      <a href="contact.html">ติดต่อ</a>
+      <a href="register.html" class="btn">สมัครเรียน</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="fade-up">
+          <h1>สมัครเรียน<span>ภาษาจีน</span><br>เรียนง่าย ใช้ได้จริง</h1>
+          <p>เรียนออนไลน์ และสอนตามบ้านทั่วจังหวัด</p>
+          <div class="stats">
+            <div class="stat">
+              <h3>xxxx</h3>
+              <p>นักเรียนที่ไว้วางใจ</p>
+            </div>
+            <div class="stat">
+              <h3>1 ปี</h3>
+              <p>ประสบการณ์สอน</p>
+            </div>
+            <div class="stat">
+              <h3>ทุกระดับ</h3>
+              <p>อนุบาล ถึง มหาวิทยาลัย</p>
+            </div>
+          </div>
+          <div class="hero-btns">
+            <a href="#form" class="btn">สมัครเรียนเลย</a>
+            <a href="https://line.me/ti/p/~ployioon" target="_blank" class="btn-outline">สอบถามเพิ่มเติม</a>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:0.2s">
+          <img src="10.jpg" alt="สอนภาษาจีน"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="cards">
+        <div class="card fade-up"><h3>คอร์สพื้นฐาน</h3><p>เรียนง่าย เข้าใจไว เหมาะสำหรับผู้เริ่มต้น</p></div>
+        <div class="card fade-up"><h3>คอร์สสนทนา</h3><p>ฝึกพูดในชีวิตจริง เพิ่มความมั่นใจในการสื่อสาร</p></div>
+        <div class="card fade-up"><h3>คอร์ส HSK</h3><p>ติวสอบครบทุกระดับ พร้อมเทคนิคทำข้อสอบ</p></div>
+      </div>
+
+      <!-- TABLE -->
+      <h2 class="section-title fade-up">ราคา<span>คอร์สเรียน</span></h2>
+      <table class="fade-up">
+        <tr><th>รูปแบบ</th><th>รายละเอียด</th><th>ราคา</th></tr>
+        <tr><td>ออนไลน์กลุ่ม</td><td>Zoom / Google Meet / Google Classroom</td><td>xxx บาท / เดือน</td></tr>
+        <tr><td>ตัวต่อตัวออนไลน์</td><td>เรียนเดี่ยว ปรับตามผู้เรียน</td><td>xxxx บาท / ชั่วโมง</td></tr>
+        <tr><td>สอนตามบ้าน</td><td>สอนถึงบ้านในพื้นที่กำหนด</td><td>xxxx บาท / ชั่วโมง</td></tr>
+      </table>
+
+      <!-- FORM -->
+      <h2 class="section-title fade-up" id="form">สมัคร<span>เรียน</span></h2>
+      <div class="form-section">
+        <div class="form-box fade-up">
+          <h3>กรอกข้อมูลสมัครเรียน</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>ชื่อ-นามสกุล *</label>
+              <input type="text" placeholder="กรอกชื่อ-นามสกุล">
+            </div>
+            <div class="form-group">
+              <label>อายุผู้เรียน *</label>
+              <input type="text" placeholder="เช่น 12 ปี">
+            </div>
+            <div class="form-group">
+              <label>เบอร์โทรศัพท์ *</label>
+              <input type="tel" placeholder="0xx-xxx-xxxx">
+            </div>
+            <div class="form-group">
+              <label>LINE ID</label>
+              <input type="text" placeholder="LINE ID ของคุณ">
+            </div>
+            <div class="form-group">
+              <label>ระดับผู้เรียน</label>
+              <select>
+                <option value="">เลือกระดับผู้เรียน</option>
+                <option>ประถมศึกษา</option>
+                <option>มัธยมศึกษา</option>
+                <option>มหาวิทยาลัย</option>
+                <option>วัยทำงาน</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>คอร์สเรียน</label>
+              <select>
+                <option value="">เลือกคอร์สเรียน</option>
+                <option>ภาษาจีนพื้นฐาน</option>
+                <option>ภาษาจีนเพื่อสื่อสาร</option>
+                <option>เตรียมสอบ HSK</option>
+                <option>ภาษาจีนเพื่อการทำงาน</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>วันและเวลาที่สะดวก</label>
+              <select>
+                <option value="">เลือกวันที่สะดวก</option>
+                <option>จันทร์ - ศุกร์</option>
+                <option>เสาร์ - อาทิตย์</option>
+                <option>ยืดหยุ่นได้</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>รูปแบบการเรียน</label>
+              <select>
+                <option value="">เลือกรูปแบบ</option>
+                <option>ออนไลน์กลุ่ม</option>
+                <option>ตัวต่อตัวออนไลน์</option>
+                <option>สอนตามบ้าน</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>รายละเอียดเพิ่มเติม</label>
+              <textarea placeholder="ระบุข้อมูลเพิ่มเติม เช่น พื้นฐานภาษาจีน หรือเป้าหมายการเรียน"></textarea>
+            </div>
+          </div>
+          <div class="checkbox">
+            <input type="checkbox" id="agree">
+            <label for="agree">ฉันยอมรับเงื่อนไขและนโยบายความเป็นส่วนตัว</label>
+          </div>
+          <button class="btn submit-btn">✉️ ส่งใบสมัคร</button>
+        </div>
+
+        <!-- WHY -->
+        <div class="why-box fade-up" style="transition-delay:0.15s">
+          <h2>ทำไมต้องเรียนกับเรา</h2>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">✓</div>
+              <div><h4>สอนเข้าใจง่าย</h4><p>ไม่เครียด สนุกกับการเรียน</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">✓</div>
+              <div><h4>ครูมีประสบการณ์</h4><p>สอนมากกว่า 1 ปี</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">✓</div>
+              <div><h4>ปรับตามพื้นฐาน</h4><p>เรียนได้ทุกระดับ</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">✓</div>
+              <div><h4>ทดลองเรียนฟรี</h4><p>ก่อนสมัครจริง</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <h2 class="section-title fade-up">รีวิวจาก<span>นักเรียน</span></h2>
+      <div class="reviews">
+        <div class="review fade-up">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <div><h4>น้องเอ</h4><div class="stars">★★★★★</div></div>
+          </div>
+          <p>ใส่รีวิวจริงตรงนี้ค่ะ</p>
+        </div>
+        <div class="review fade-up">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg">
+            <div><h4>น้องบี</h4><div class="stars">★★★★★</div></div>
+          </div>
+          <p>ใส่รีวิวจริงตรงนี้ค่ะ</p>
+        </div>
+        <div class="review fade-up">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg">
+            <div><h4>น้องซี</h4><div class="stars">★★★★★</div></div>
+          </div>
+          <p>ใส่รีวิวจริงตรงนี้ค่ะ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>ติวภาษาจีน</h3><p>รับสอนภาษาจีนออนไลน์ และสอนตามบ้าน</p></div>
+        <div>
+          <h3>เมนู</h3>
+          <p><a href="index.html">หน้าแรก</a></p>
+          <p><a href="about.html">เกี่ยวกับเรา</a></p>
+          <p><a href="course.html">คอร์สเรียน</a></p>
+          <p><a href="review.html">รีวิว</a></p>
+        </div>
+        <div>
+          <h3>เวลาเปิดทำการ</h3>
+          <p>จันทร์ - ศุกร์ : 09:00 - 20:00</p>
+          <p>เสาร์ - อาทิตย์ : 09:00 - 18:00</p>
+        </div>
+        <div>
+          <h3>ติดต่อเรา</h3>
+          <p>LINE : ployioon</p>
+          <p>โทร : 095-414-7904</p>
+          <p>Facebook : Ploy Ploy</p>
+        </div>
+      </div>
+      <div class="copyright">© 2026 ติวภาษาจีน All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- FLOAT BUTTONS — ลำดับ: ↑ → Line -->
+  <div class="floating-buttons">
+    <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+    <a href="https://line.me/ti/p/~ployioon" target="_blank" class="float-btn line">💬</a>
+  </div>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Scroll: Back to Top
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    // Scroll Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Hero animate on load
+    document.querySelectorAll('.hero-grid .fade-up').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>

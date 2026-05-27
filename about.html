@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เกี่ยวกับเรา - ติวภาษาจีน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Thai',sans-serif;}
+    html{scroll-behavior:smooth;}
+    body{background:#f6f3f2;color:#222;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+    .container{width:90%;max-width:1200px;margin:auto;}
+
+    /* ===== NAVBAR ===== */
+    nav{width:100%;background:#fff;padding:18px 0;position:sticky;top:0;z-index:999;box-shadow:0 3px 15px rgba(0,0,0,.05);}
+    .nav-wrapper{display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:34px;font-weight:800;color:#e50000;}
+    .menu{display:flex;align-items:center;gap:35px;}
+    .menu a{color:#222;font-weight:500;transition:.3s;}
+    .menu a:hover{color:#e50000;}
+    .btn{background:#e50000;color:#fff !important;padding:12px 28px;border-radius:50px;font-weight:700;transition:.3s;display:inline-block;}
+    .btn:hover{background:#c40000;transform:translateY(-2px);}
+    .btn-outline{border:2px solid #e50000;color:#e50000 !important;padding:12px 28px;border-radius:50px;font-weight:700;transition:.3s;display:inline-block;background:white;}
+    .btn-outline:hover{background:#e50000;color:#fff !important;}
+
+    /* ===== HAMBURGER ===== */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;}
+    .hamburger span{display:block;width:25px;height:3px;background:#333;border-radius:3px;transition:0.3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+    .mobile-menu{display:none;flex-direction:column;background:white;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s ease;box-shadow:0 4px 10px rgba(0,0,0,0.08);}
+    .mobile-menu.open{max-height:400px;padding:10px 0 20px;}
+    .mobile-menu a{padding:14px 24px;font-size:16px;font-weight:500;border-bottom:1px solid #f0e8e8;display:block;color:#222;}
+    .mobile-menu a:hover{color:#e50000;background:#fff5f5;}
+    .mobile-menu .btn{margin:16px 24px 0;text-align:center;display:block;}
+
+    /* ===== HERO ===== */
+    .hero{
+      position: relative;
+      min-height: 100vh;
+      padding: 120px 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('images/17607_0.jpg');
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      z-index:-1;
+    }
+    .hero-content{text-align:center;color:#fff;}
+    .hero-content h1{font-size:64px;font-weight:800;line-height:1.15;margin-bottom:18px;}
+    .hero-content h1 span{color:#ff4d4d;}
+    .hero-content p{font-size:20px;color:rgba(255,255,255,.9);margin-bottom:36px;line-height:1.8;}
+    .hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+    .btn-white{background:#fff;color:#e50000 !important;padding:14px 32px;border-radius:50px;font-weight:700;transition:.3s;display:inline-block;}
+    .btn-white:hover{background:#ffe0e0;transform:translateY(-2px);}
+
+    /* ===== SECTION ===== */
+    section{padding:80px 0;}
+    .section-title{text-align:center;font-size:44px;font-weight:800;margin-bottom:12px;}
+    .section-title span{color:#e50000;}
+    .section-sub{text-align:center;color:#666;margin-bottom:55px;line-height:1.8;font-size:17px;}
+
+    /* ===== PROFILE SECTION ===== */
+    .profile-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:center;}
+    .profile-img-wrap{position:relative;}
+    .profile-img-wrap img{width:100%;border-radius:32px;object-fit:cover;height:520px;box-shadow:0 20px 50px rgba(0,0,0,.15);}
+    .profile-img-placeholder{width:100%;height:520px;border-radius:32px;background:linear-gradient(135deg,#ffecec,#ffe0e0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.1);}
+    .profile-img-placeholder i{font-size:80px;color:#e50000;opacity:.4;}
+    .profile-img-placeholder p{color:#e50000;font-size:15px;opacity:.6;}
+    .profile-badge{position:absolute;bottom:-20px;right:-20px;background:#e50000;color:#fff;padding:18px 24px;border-radius:20px;box-shadow:0 8px 25px rgba(229,0,0,.35);text-align:center;}
+    .profile-badge h3{font-size:28px;font-weight:800;}
+    .profile-badge p{font-size:13px;opacity:.9;}
+
+    .profile-text h2{font-size:38px;font-weight:800;margin-bottom:8px;line-height:1.25;}
+    .profile-text h2 span{color:#e50000;}
+    .profile-text .subtitle{color:#e50000;font-size:17px;font-weight:600;margin-bottom:20px;}
+    .profile-text p{color:#555;line-height:1.9;font-size:16px;margin-bottom:24px;}
+
+    .tag-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+    .tag{background:#ffecec;color:#e50000;padding:8px 18px;border-radius:50px;font-size:14px;font-weight:600;}
+
+    .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:10px;}
+    .pstat{background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.05);border:2px solid transparent;transition:.3s;}
+    .pstat:hover{border-color:#e50000;transform:translateY(-3px);}
+    .pstat h3{font-size:28px;color:#e50000;font-weight:800;}
+    .pstat p{color:#666;font-size:13px;margin-top:4px;}
+
+    /* ===== TEACHING STYLE ===== */
+    .teach-bg{background:#fff;}
+    .teach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+    .teach-card{background:#f6f3f2;border-radius:24px;padding:32px 28px;transition:.3s;border:2px solid transparent;}
+    .teach-card:hover{transform:translateY(-5px);border-color:#e50000;background:#fff;box-shadow:0 12px 30px rgba(229,0,0,.08);}
+    .teach-icon{width:60px;height:60px;border-radius:16px;background:#ffecec;color:#e50000;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;}
+    .teach-card h3{font-size:19px;font-weight:700;margin-bottom:10px;}
+    .teach-card p{color:#666;line-height:1.8;font-size:15px;}
+
+    /* ===== QUALIFICATION ===== */
+    .qual-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+    .qual-card{background:#fff;border-radius:24px;padding:32px;box-shadow:0 8px 25px rgba(0,0,0,.05);display:flex;gap:20px;align-items:flex-start;transition:.3s;}
+    .qual-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,.08);}
+    .qual-icon{width:54px;height:54px;min-width:54px;border-radius:50%;background:#ffecec;color:#e50000;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .qual-text h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+    .qual-text p{color:#666;line-height:1.8;font-size:15px;}
+
+    /* ===== TIMELINE ===== */
+    .timeline-wrap{max-width:700px;margin:0 auto;}
+    .timeline-item{display:flex;gap:24px;margin-bottom:36px;position:relative;}
+    .timeline-item:not(:last-child)::after{content:'';position:absolute;left:19px;top:48px;width:2px;height:calc(100% + 8px);background:#ffdddd;}
+    .t-dot{width:40px;height:40px;min-width:40px;border-radius:50%;background:#e50000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;z-index:1;}
+    .t-body{background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 5px 20px rgba(0,0,0,.05);flex:1;}
+    .t-year{font-size:13px;color:#e50000;font-weight:700;margin-bottom:6px;}
+    .t-body h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+    .t-body p{color:#666;font-size:14px;line-height:1.7;}
+
+    /* ===== CTA ===== */
+    .cta-section{background:#e50000;border-radius:32px;padding:60px 40px;text-align:center;color:#fff;margin:0 0 80px;}
+    .cta-section h2{font-size:40px;font-weight:800;margin-bottom:16px;}
+    .cta-section p{font-size:18px;opacity:.92;margin-bottom:36px;line-height:1.8;}
+    .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+    .btn-cta-white{background:#fff;color:#e50000 !important;padding:14px 32px;border-radius:50px;font-weight:700;transition:.3s;display:inline-block;}
+    .btn-cta-white:hover{background:#ffe0e0;}
+    .btn-cta-outline{border:2px solid rgba(255,255,255,.7);color:#fff !important;padding:14px 32px;border-radius:50px;font-weight:700;transition:.3s;display:inline-block;}
+    .btn-cta-outline:hover{background:rgba(255,255,255,.15);}
+
+    /* ===== FOOTER ===== */
+    footer{background:#e50000;color:#fff;padding:70px 0 30px;}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+    footer h3{margin-bottom:18px;}
+    footer p,footer a{color:#fff;line-height:2;}
+    .copyright{text-align:center;margin-top:40px;border-top:1px solid rgba(255,255,255,.3);padding-top:20px;}
+
+    /* ===== FLOAT BUTTONS ===== */
+    .floating-buttons{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:12px;z-index:999;align-items:center;}
+    .float-btn{width:56px;height:56px;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.2);transition:.3s;}
+    .float-btn:hover{transform:scale(1.1);}
+    .float-btn.line{background:#06c755;}
+    .float-btn.phone{background:#e50000;}
+    .back-top{width:44px;height:44px;border-radius:50%;background:white;color:#e50000;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,0.15);opacity:0;pointer-events:none;transition:opacity 0.3s,transform 0.3s;cursor:pointer;border:2px solid #e50000;transform:scale(0.8);}
+    .back-top.visible{opacity:1;pointer-events:auto;transform:scale(1);}
+    .back-top:hover{background:#e50000;color:white;}
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.6s ease,transform 0.6s ease;}
+    .fade-up.visible{opacity:1;transform:translateY(0);}
+    .teach-grid .teach-card:nth-child(1){transition-delay:0s;}
+    .teach-grid .teach-card:nth-child(2){transition-delay:0.1s;}
+    .teach-grid .teach-card:nth-child(3){transition-delay:0.2s;}
+    .qual-grid .qual-card:nth-child(1){transition-delay:0s;}
+    .qual-grid .qual-card:nth-child(2){transition-delay:0.1s;}
+    .qual-grid .qual-card:nth-child(3){transition-delay:0.05s;}
+    .qual-grid .qual-card:nth-child(4){transition-delay:0.15s;}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:992px){
+      .profile-grid,.qual-grid,.footer-grid{grid-template-columns:1fr;}
+      .profile-badge{bottom:-10px;right:10px;}
+      .hero-content h1{font-size:44px;}
+      .teach-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:768px){
+      .hamburger{display:flex;}
+      .menu{display:none;}
+      .mobile-menu{display:flex;}
+      .hero-content h1{font-size:36px;}
+      .section-title{font-size:34px;}
+      .teach-grid{grid-template-columns:1fr;}
+      .profile-stats{grid-template-columns:1fr 1fr;}
+      .cta-section{padding:40px 24px;}
+      .cta-section h2{font-size:30px;}
+      .hero::before{
+        background-position: 60% top;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container nav-wrapper">
+    <div class="logo">ติวภาษาจีน</div>
+    <div class="menu">
+      <a href="index.html">หน้าแรก</a>
+      <a href="about.html" style="color:#e50000;">เกี่ยวกับเรา</a>
+      <a href="course.html">คอร์สเรียน</a>
+      <a href="review.html">รีวิว</a>
+      <a href="contact.html">ติดต่อ</a>
+      <a href="register.html" class="btn">สมัครเรียน</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+    <a href="course.html">คอร์สเรียน</a>
+    <a href="review.html">รีวิว</a>
+    <a href="contact.html">ติดต่อ</a>
+    <a href="register.html" class="btn">สมัครเรียน</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content fade-up">
+    <h1>รู้จัก<span>ครูผู้สอน</span></h1>
+    <p>ครูผู้มีใจรัก ประสบการณ์จริง และพร้อมพาคุณเรียนภาษาจีน<br>ให้เข้าใจง่าย สนุก และใช้ได้จริงในชีวิตประจำวัน</p>
+    <div class="hero-buttons">
+      <a href="register.html" class="btn-white">สมัครเรียนเลย</a>
+      <a href="contact.html" class="btn-cta-outline">ติดต่อสอบถาม</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section>
+  <div class="container">
+    <div class="profile-grid">
+      <div class="profile-img-wrap fade-up">
+        <img src="images/teacher.jpg" alt="รูปภาพครู"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="profile-img-placeholder" style="display:none;">
+          <i class="fa-solid fa-user"></i>
+          <p>ใส่รูปภาพครูตรงนี้</p>
+        </div>
+        <div class="profile-badge">
+          <h3>1+ ปี</h3>
+          <p>ประสบการณ์สอน</p>
+        </div>
+      </div>
+      <div class="profile-text fade-up" style="transition-delay:0.15s;">
+        <h2>ครู<span>พลอย</span></h2>
+        <p class="subtitle"><i class="fa-solid fa-graduation-cap"></i> ครูสอนภาษาจีน | ติวภาษาจีน</p>
+        <p>สวัสดีค่ะ! หนูชื่อพลอย เป็นครูสอนภาษาจีนที่มีความรักและความหลงใหลในภาษาจีนมาตั้งแต่เด็ก เชื่อว่าทุกคนสามารถเรียนภาษาจีนได้ ถ้ามีครูที่ดีและวิธีการสอนที่เหมาะสมค่ะ</p>
+        <p>หนูสอนทั้งออนไลน์ผ่าน Zoom / Google Meet / Google Classroom และสอนตามบ้านภายในจังหวัดสงขลา ปรับวิธีการสอนให้เหมาะกับผู้เรียนแต่ละคนค่ะ</p>
+        <div class="tag-list">
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> ภาษาจีนกลาง (普通话)</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> เตรียมสอบ HSK</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> สอนตั้งแต่พื้นฐาน</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> ทุกช่วงวัย</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> ออนไลน์ & ตามบ้าน</span>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat">
+            <h3>xxxx</h3>
+            <p>นักเรียนที่ไว้วางใจ</p>
+          </div>
+          <div class="pstat">
+            <h3>1+</h3>
+            <p>ปีประสบการณ์</p>
+          </div>
+          <div class="pstat">
+            <h3>5★</h3>
+            <p>คะแนนความพึงพอใจ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING STYLE -->
+<section class="teach-bg">
+  <div class="container">
+    <h2 class="section-title fade-up">แนวทาง<span>การสอน</span></h2>
+    <p class="section-sub fade-up">สอนแบบเข้าใจง่าย ไม่ท่องจำ เน้นใช้ได้จริงในชีวิตประจำวัน</p>
+    <div class="teach-grid">
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>เน้นสื่อสารได้จริง</h3>
+        <p>ไม่ใช่แค่ท่องศัพท์ แต่ฝึกพูดและฟังจากสถานการณ์จริง เพื่อให้ใช้ภาษาได้คล่องแคล่วค่ะ</p>
+      </div>
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-person-chalkboard"></i></div>
+        <h3>ปรับตามผู้เรียน</h3>
+        <p>ทุกคนเรียนรู้ไม่เหมือนกัน ครูจะปรับสไตล์การสอนให้เหมาะกับพื้นฐานและเป้าหมายของแต่ละคนค่ะ</p>
+      </div>
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-face-smile"></i></div>
+        <h3>บรรยากาศสบาย ไม่กดดัน</h3>
+        <p>เรียนสนุก ไม่เครียด ถามได้ทุกอย่าง ครูพร้อมอธิบายซ้ำจนเข้าใจ และให้กำลังใจตลอดค่ะ</p>
+      </div>
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3>มีสื่อการสอนครบ</h3>
+        <p>จัดเตรียมไฟล์สรุป แบบฝึกหัด และสื่อประกอบการเรียนให้ครบค่ะ เรียนได้ทบทวนได้หลังเรียน</p>
+      </div>
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-clock"></i></div>
+        <h3>ยืดหยุ่นด้านเวลา</h3>
+        <p>สามารถนัดเวลาเรียนได้ตามความสะดวก ทั้งช่วงวันธรรมดาและวันหยุดสุดสัปดาห์ค่ะ</p>
+      </div>
+      <div class="teach-card fade-up">
+        <div class="teach-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>ทดลองเรียนฟรี</h3>
+        <p>ก่อนสมัครจริง สามารถทดลองเรียนก่อนได้ค่ะ เพื่อให้มั่นใจว่าสไตล์การสอนตรงกับที่ต้องการ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALIFICATION -->
+<section>
+  <div class="container">
+    <h2 class="section-title fade-up">ความเชี่ยวชาญ &<span> วุฒิการศึกษา</span></h2>
+    <p class="section-sub fade-up">พื้นฐานความรู้และประสบการณ์ที่รองรับการสอนภาษาจีนทุกระดับ</p>
+    <div class="qual-grid">
+      <div class="qual-card fade-up">
+        <div class="qual-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="qual-text">
+          <h3>วุฒิการศึกษา</h3>
+          <p>ใส่วุฒิการศึกษาของครูตรงนี้ค่ะ เช่น ปริญญาตรี สาขาภาษาจีน มหาวิทยาลัย...</p>
+        </div>
+      </div>
+      <div class="qual-card fade-up">
+        <div class="qual-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div class="qual-text">
+          <h3>ใบรับรองภาษาจีน</h3>
+          <p>ใส่ผลสอบหรือใบรับรองที่มีตรงนี้ค่ะ เช่น HSK ระดับ... หรือผลสอบอื่นๆ</p>
+        </div>
+      </div>
+      <div class="qual-card fade-up">
+        <div class="qual-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="qual-text">
+          <h3>ประสบการณ์การสอน</h3>
+          <p>สอนภาษาจีนมากกว่า 1 ปี ให้กับนักเรียนหลากหลายระดับ ตั้งแต่อนุบาลจนถึงวัยทำงาน</p>
+        </div>
+      </div>
+      <div class="qual-card fade-up">
+        <div class="qual-icon"><i class="fa-solid fa-globe"></i></div>
+        <div class="qual-text">
+          <h3>ความชำนาญภาษา</h3>
+          <p>ภาษาจีนกลาง (普通话) ระดับ... และภาษาไทยเป็นภาษาแม่ ช่วยให้อธิบายได้เข้าใจง่ายค่ะ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="teach-bg">
+  <div class="container">
+    <h2 class="section-title fade-up">เส้นทาง<span>ของครู</span></h2>
+    <p class="section-sub fade-up">ประสบการณ์และเหตุการณ์สำคัญที่หล่อหลอมให้เป็นครูในวันนี้</p>
+    <div class="timeline-wrap">
+      <div class="timeline-item fade-up">
+        <div class="t-dot"><i class="fa-solid fa-star" style="font-size:12px;"></i></div>
+        <div class="t-body">
+          <div class="t-year">ปีการศึกษา xxxx</div>
+          <h3>เริ่มต้นเรียนภาษาจีน</h3>
+          <p>จุดเริ่มต้นของความหลงใหลในภาษาจีน ใส่รายละเอียดของครูตรงนี้ค่ะ</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="t-dot"><i class="fa-solid fa-graduation-cap" style="font-size:12px;"></i></div>
+        <div class="t-body">
+          <div class="t-year">ปีการศึกษา xxxx</div>
+          <h3>สำเร็จการศึกษา</h3>
+          <p>ใส่รายละเอียดการสำเร็จการศึกษาของครูตรงนี้ค่ะ เช่น จบจากสาขาอะไร มหาวิทยาลัยอะไร</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="t-dot"><i class="fa-solid fa-certificate" style="font-size:12px;"></i></div>
+        <div class="t-body">
+          <div class="t-year">ปีการศึกษา xxxx</div>
+          <h3>ผ่านการสอบ / ได้รับใบรับรอง</h3>
+          <p>ใส่รายละเอียดใบรับรองหรือผลสอบสำคัญของครูตรงนี้ค่ะ</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="t-dot"><i class="fa-solid fa-chalkboard-user" style="font-size:12px;"></i></div>
+        <div class="t-body">
+          <div class="t-year">2568 - ปัจจุบัน</div>
+          <h3>เปิดสอนภาษาจีน</h3>
+          <p>เริ่มรับสอนภาษาจีนออนไลน์ทั่วประเทศ และสอนตามบ้านภายในจังหวัดสงขลา มุ่งมั่นให้ทุกคนพูดจีนได้ค่ะ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-section fade-up">
+    <h2>พร้อมเรียนภาษาจีนกับเราแล้วหรือยัง?</h2>
+    <p>ทดลองเรียนฟรี ไม่มีข้อผูกมัด สอบถามรายละเอียดได้ทุกวัน 09:00 - 20:00 น.</p>
+    <div class="cta-buttons">
+      <a href="register.html" class="btn-cta-white">สมัครเรียนเลย</a>
+      <a href="https://line.me/ti/p/~ployioon" target="_blank" class="btn-cta-outline"><i class="fa-brands fa-line"></i> แอด LINE</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3>ติวภาษาจีน</h3><p>รับสอนภาษาจีนออนไลน์ทั่วประเทศ และสอนตามบ้านภายในจังหวัดสงขลา</p></div>
+      <div>
+        <h3>เมนู</h3>
+        <p><a href="index.html">หน้าแรก</a></p>
+        <p><a href="course.html">คอร์สเรียน</a></p>
+        <p><a href="review.html">รีวิว</a></p>
+        <p><a href="contact.html">ติดต่อ</a></p>
+      </div>
+      <div><h3>เวลาเปิดทำการ</h3><p>ทุกวัน 09:00 - 20:00</p></div>
+      <div>
+        <h3>ติดต่อ</h3>
+        <p>LINE : @ployioon</p>
+        <p>โทร : 095-414-7904</p>
+        <p>Facebook : Ploy Ploy</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 ติวภาษาจีน All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="floating-buttons">
+  <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+  <a href="https://line.me/ti/p/~ployioon" target="_blank" class="float-btn line"><i class="fa-brands fa-line"></i></a>
+  <a href="tel:0954147904" class="float-btn phone"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 300);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.hero .fade-up').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+</script>
+</body>
+</html>

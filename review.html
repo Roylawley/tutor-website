@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>รีวิว - ติวภาษาจีน</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Noto Sans Thai',sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f6f3f2;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      background:#fff;
+      padding:18px 0;
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .nav-wrapper{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:34px;
+      font-weight:800;
+      color:#e50000;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:35px;
+    }
+
+    .menu a{
+      color:#222;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .menu a:hover{
+      color:#e50000;
+    }
+
+    .menu a.active{
+      color:#e50000;
+    }
+
+    .btn{
+      background:#e50000;
+      color:#fff !important;
+      padding:12px 28px;
+      border-radius:50px;
+      font-weight:700;
+      transition:.3s;
+      display:inline-block;
+    }
+
+    .btn:hover{
+      background:#c40000;
+      transform:translateY(-2px);
+    }
+
+    /* ================= MOBILE MENU ================= */
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+      border:none;
+      background:none;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:#333;
+      border-radius:3px;
+      transition:.3s;
+    }
+
+    .hamburger.open span:nth-child(1){
+      transform:translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2){
+      opacity:0;
+    }
+
+    .hamburger.open span:nth-child(3){
+      transform:translateY(-8px) rotate(-45deg);
+    }
+
+    .mobile-menu{
+      display:none;
+      flex-direction:column;
+      background:white;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .4s ease;
+    }
+
+    .mobile-menu.open{
+      max-height:400px;
+    }
+
+    .mobile-menu a{
+      padding:15px 25px;
+      border-bottom:1px solid #eee;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      position:relative;
+      min-height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    /* รูปพื้นหลัง */
+    .hero-img{
+      position:absolute;
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      object-fit:cover;
+      object-position:center;
+
+      z-index:-3;
+    }
+
+    /* overlay ดำ */
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:-2;
+    }
+
+    /* effect */
+    .hero-gradient{
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at center,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,.25) 100%);
+      z-index:-1;
+    }
+
+    .hero-content{
+      text-align:center;
+      color:#fff;
+      width:100%;
+    }
+
+    .hero-content h1{
+      font-size:68px;
+      font-weight:800;
+      line-height:1.15;
+      margin-bottom:18px;
+    }
+
+    .hero-content h1 span{
+      color:#ff4d4d;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      color:rgba(255,255,255,.92);
+      line-height:1.8;
+      margin-bottom:36px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .btn-white{
+      background:#fff;
+      color:#e50000 !important;
+      padding:14px 32px;
+      border-radius:50px;
+      font-weight:700;
+      transition:.3s;
+    }
+
+    .btn-white:hover{
+      background:#ffe0e0;
+      transform:translateY(-2px);
+    }
+
+    .btn-outline{
+      border:2px solid #fff;
+      color:#fff;
+      padding:14px 32px;
+      border-radius:50px;
+      font-weight:700;
+      transition:.3s;
+    }
+
+    .btn-outline:hover{
+      background:#fff;
+      color:#e50000;
+    }
+
+    /* ================= SUMMARY ================= */
+
+    .summary-bar{
+      background:#fff;
+      padding:40px 0;
+      box-shadow:0 4px 20px rgba(0,0,0,.04);
+    }
+
+    .summary-inner{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+    }
+
+    .sum-item{
+      text-align:center;
+      padding:10px;
+      border-right:1px solid #eee;
+    }
+
+    .sum-item:last-child{
+      border-right:none;
+    }
+
+    .sum-stars{
+      color:#ffb400;
+      font-size:20px;
+      margin-bottom:5px;
+    }
+
+    .sum-num{
+      font-size:40px;
+      color:#e50000;
+      font-weight:800;
+    }
+
+    .sum-label{
+      color:#666;
+      margin-top:5px;
+    }
+
+    /* ================= SECTION ================= */
+
+    section{
+      padding:80px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:44px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .section-title span{
+      color:#e50000;
+    }
+
+    .section-sub{
+      text-align:center;
+      color:#666;
+      margin-bottom:55px;
+      line-height:1.8;
+    }
+
+    /* ================= FEATURED REVIEW ================= */
+
+    .featured-review{
+      background:#e50000;
+      border-radius:28px;
+      padding:48px;
+      color:#fff;
+
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:40px;
+
+      align-items:center;
+    }
+
+    .featured-left{
+      text-align:center;
+    }
+
+    .featured-avatar{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      background:rgba(255,255,255,.2);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:40px;
+      font-weight:800;
+
+      margin:auto auto 14px;
+    }
+
+    .featured-stars{
+      color:#ffdd57;
+      font-size:22px;
+      margin-top:10px;
+    }
+
+    .featured-right blockquote{
+      line-height:1.9;
+      font-size:18px;
+      border-left:4px solid rgba(255,255,255,.4);
+      padding-left:20px;
+      margin-top:18px;
+    }
+
+    /* ================= REVIEWS ================= */
+
+    .bg-white{
+      background:#fff;
+    }
+
+    .reviews-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .review-card{
+      background:#fff;
+      padding:28px;
+      border-radius:22px;
+      box-shadow:0 5px 20px rgba(0,0,0,.05);
+      transition:.3s;
+      border:2px solid transparent;
+    }
+
+    .review-card:hover{
+      transform:translateY(-5px);
+      border-color:#e50000;
+    }
+
+    .review-top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:16px;
+    }
+
+    .review-avatar{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:#ffecec;
+      color:#e50000;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight:800;
+    }
+
+    .stars{
+      color:#ffb400;
+      margin-bottom:12px;
+    }
+
+    .review-text{
+      color:#555;
+      line-height:1.8;
+    }
+
+    /* ================= FLOAT ================= */
+
+    .floating-buttons{
+      position:fixed;
+      right:24px;
+      bottom:24px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      z-index:999;
+    }
+
+    .float-btn{
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#fff;
+      font-size:22px;
+      box-shadow:0 8px 20px rgba(0,0,0,.2);
+      transition:.3s;
+    }
+
+    .float-btn:hover{
+      transform:scale(1.1);
+    }
+
+    .line{
+      background:#06c755;
+    }
+
+    .phone{
+      background:#e50000;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#e50000;
+      color:#fff;
+      padding:70px 0 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+
+    footer h3{
+      margin-bottom:18px;
+    }
+
+    footer p{
+      line-height:2;
+    }
+
+    .copyright{
+      text-align:center;
+      margin-top:40px;
+      border-top:1px solid rgba(255,255,255,.3);
+      padding-top:20px;
+    }
+
+    /* ================= ANIMATION ================= */
+
+    .fade-up{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all .6s ease;
+    }
+
+    .fade-up.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:992px){
+
+      .reviews-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .featured-review{
+        grid-template-columns:1fr;
+      }
+
+      .summary-inner{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .menu{
+        display:none;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .mobile-menu{
+        display:flex;
+      }
+
+      .hero{
+        min-height:60vh;
+        padding:100px 0 70px;
+      }
+
+      /* ป้องกันรูปโดนตัดบนมือถือ */
+      .hero-img{
+        object-position:center top;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+
+      .section-title{
+        font-size:34px;
+      }
+
+      .reviews-grid{
+        grid-template-columns:1fr;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .summary-inner{
+        grid-template-columns:1fr;
+      }
+
+      .sum-item{
+        border-right:none;
+        border-bottom:1px solid #eee;
+        padding:20px 0;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+  <div class="container nav-wrapper">
+
+    <div class="logo">ติวภาษาจีน</div>
+
+    <div class="menu">
+      <a href="index.html">หน้าแรก</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="course.html">คอร์สเรียน</a>
+      <a href="reviews.html" class="active">รีวิว</a>
+      <a href="contact.html">ติดต่อ</a>
+      <a href="register.html" class="btn">สมัครเรียน</a>
+    </div>
+
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+    <a href="course.html">คอร์สเรียน</a>
+    <a href="reviews.html">รีวิว</a>
+    <a href="contact.html">ติดต่อ</a>
+    <a href="register.html" class="btn">สมัครเรียน</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+  <!-- รูป -->
+  <img src="images/17612_0.jpg" class="hero-img">
+
+  <!-- overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- gradient -->
+  <div class="hero-gradient"></div>
+
+  <div class="container hero-content fade-up">
+
+    <h1>รีวิวจาก<span>นักเรียน</span></h1>
+
+    <p>
+      ความประทับใจจริงจากผู้เรียน ไม่มีการจัดฉาก<br>
+      เพราะเราเชื่อว่าผลลัพธ์พูดแทนทุกอย่าง
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#" class="btn-white">สมัครเรียนเลย</a>
+
+      <a href="https://line.me/" target="_blank" class="btn-outline">
+        สอบถามทาง LINE
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+
+<div class="summary-bar">
+
+  <div class="container">
+
+    <div class="summary-inner">
+
+      <div class="sum-item">
+        <div class="sum-stars">★★★★★</div>
+        <div class="sum-num">5.0</div>
+        <div class="sum-label">คะแนนเฉลี่ย</div>
+      </div>
+
+      <div class="sum-item">
+        <div class="sum-num">xxxx</div>
+        <div class="sum-label">นักเรียนทั้งหมด</div>
+      </div>
+
+      <div class="sum-item">
+        <div class="sum-num">100%</div>
+        <div class="sum-label">ความพึงพอใจ</div>
+      </div>
+
+      <div class="sum-item">
+        <div class="sum-num">1+</div>
+        <div class="sum-label">ปีประสบการณ์</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= FEATURED REVIEW ================= -->
+
+<section>
+
+  <div class="container">
+
+    <h2 class="section-title fade-up">
+      รีวิว<span>เด่น</span>
+    </h2>
+
+    <p class="section-sub fade-up">
+      ประสบการณ์ที่นักเรียนอยากบอกต่อ
+    </p>
+
+    <div class="featured-review fade-up">
+
+      <div class="featured-left">
+
+        <div class="featured-avatar">ฟ้า</div>
+
+        <h3>น้องฟ้า</h3>
+
+        <p>นักเรียนคอร์สพื้นฐาน</p>
+
+        <div class="featured-stars">★★★★★</div>
+
+      </div>
+
+      <div class="featured-right">
+
+        <h2>
+          <i class="fa-solid fa-quote-left"></i>
+          สิ่งที่น้องฟ้าพูดถึง
+        </h2>
+
+        <blockquote>
+          ก่อนเรียนพูดภาษาจีนไม่ได้เลย
+          แต่หลังจากเรียนเริ่มสื่อสารได้มากขึ้น
+          ครูสอนเข้าใจง่ายและเป็นกันเองมากค่ะ
+        </blockquote>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= REVIEWS ================= -->
+
+<section class="bg-white">
+
+  <div class="container">
+
+    <h2 class="section-title fade-up">
+      รีวิวทั้งหมด<span>จากนักเรียน</span>
+    </h2>
+
+    <p class="section-sub fade-up">
+      ทุกรีวิวมาจากนักเรียนจริง
+    </p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card fade-up">
+
+        <div class="review-top">
+
+          <div class="review-avatar">ฟ้า</div>
+
+          <div>
+            <h4>น้องฟ้า</h4>
+            <p>คอร์สพื้นฐาน</p>
+          </div>
+
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review-text">
+          เรียนสนุกมาก เข้าใจง่าย
+          กล้าพูดภาษาจีนมากขึ้นเยอะเลยค่ะ
+        </p>
+
+      </div>
+
+      <div class="review-card fade-up">
+
+        <div class="review-top">
+
+          <div class="review-avatar">มิ้น</div>
+
+          <div>
+            <h4>คุณมิ้น</h4>
+            <p>คอร์สสื่อสาร</p>
+          </div>
+
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review-text">
+          ครูใจดีมาก สอนละเอียด
+          และมีแบบฝึกหัดให้ฝึกจริง
+        </p>
+
+      </div>
+
+      <div class="review-card fade-up">
+
+        <div class="review-top">
+
+          <div class="review-avatar">ต้น</div>
+
+          <div>
+            <h4>คุณต้น</h4>
+            <p>คอร์ส HSK</p>
+          </div>
+
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review-text">
+          จากคนไม่มีพื้นฐาน ตอนนี้สอบผ่าน HSK แล้วครับ
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>ติวภาษาจีน</h3>
+        <p>รับสอนภาษาจีนออนไลน์</p>
+      </div>
+
+      <div>
+        <h3>เมนู</h3>
+        <p>หน้าแรก</p>
+        <p>เกี่ยวกับเรา</p>
+        <p>คอร์สเรียน</p>
+      </div>
+
+      <div>
+        <h3>เวลาเปิดทำการ</h3>
+        <p>09:00 - 20:00</p>
+      </div>
+
+      <div>
+        <h3>ติดต่อ</h3>
+        <p>LINE : ployioon</p>
+        <p>โทร : 095-414-7904</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 ติวภาษาจีน All Rights Reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- ================= FLOAT BUTTONS ================= -->
+
+<div class="floating-buttons">
+
+  <a href="https://line.me/" class="float-btn line">
+    <i class="fa-brands fa-line"></i>
+  </a>
+
+  <a href="tel:0954147904" class="float-btn phone">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+  // Mobile Menu
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+
+  });
+
+  // Animation
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add('visible');
+
+      }
+
+    });
+
+  });
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+
+    observer.observe(el);
+
+  });
+
+  // Hero animation
+
+  setTimeout(() => {
+
+    document.querySelector('.hero .fade-up')
+    .classList.add('visible');
+
+  }, 100);
+
+</script>
+
+</body>
+</html>

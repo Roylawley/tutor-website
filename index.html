@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ติวภาษาจีน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Thai',sans-serif;}
+    body{background:#fff8f4;color:#333;}
+    a{text-decoration:none;color:inherit;}
+    .container{width:1200px;margin:auto;}
+
+    /* ===== NAVBAR ===== */
+    nav{background:white;padding:18px 0;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100;}
+    .navbar{display:flex;justify-content:space-between;align-items:center;}
+    .logo{display:flex;align-items:center;gap:12px;}
+    .logo-circle{width:50px;height:50px;border-radius:50%;border:2px solid #d60000;display:flex;justify-content:center;align-items:center;color:#d60000;font-size:22px;font-weight:bold;}
+    .logo-text h2{color:#d60000;font-size:22px;}
+    .logo-text p{font-size:13px;color:#666;}
+    .menu{display:flex;gap:30px;font-weight:500;}
+    .menu a:hover{color:#d60000;}
+    .btn{background:#d60000;color:white;padding:12px 22px;border-radius:30px;font-weight:bold;transition:0.2s;display:inline-block;}
+    .btn:hover{background:#b00000;transform:scale(1.03);}
+
+    /* ===== HAMBURGER ===== */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;}
+    .hamburger span{display:block;width:25px;height:3px;background:#333;border-radius:3px;transition:0.3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+    /* MOBILE MENU DRAWER */
+    .mobile-menu{display:none;flex-direction:column;background:white;padding:0;max-height:0;overflow:hidden;transition:max-height 0.4s ease, padding 0.3s ease;box-shadow:0 4px 10px rgba(0,0,0,0.08);}
+    .mobile-menu.open{max-height:400px;padding:10px 0 20px;}
+    .mobile-menu a{padding:14px 24px;font-size:16px;font-weight:500;border-bottom:1px solid #f0e8e8;}
+    .mobile-menu a:hover{color:#d60000;background:#fff5f5;}
+    .mobile-menu .btn{margin:16px 24px 0;text-align:center;display:block;}
+
+    /* ===== HERO ===== */
+    .hero{padding:70px 0;background:#fff3ec;}
+    .hero-wrapper{display:flex;align-items:center;justify-content:space-between;gap:50px;}
+    .hero-text{width:50%;}
+    .hero-text h1{font-size:52px;margin-bottom:20px;line-height:1.3;}
+    .hero-text span{color:#d60000;}
+    .hero-text p{font-size:20px;margin-bottom:30px;color:#555;}
+    .hero-boxes{display:flex;gap:20px;margin-bottom:25px;}
+    .box{background:white;padding:20px;border-radius:18px;width:220px;box-shadow:0 5px 15px rgba(0,0,0,0.06);}
+    .box h3{color:#d60000;margin-bottom:10px;}
+    .hero-buttons{display:flex;gap:15px;}
+    .btn-outline{border:2px solid #d60000;color:#d60000;padding:12px 22px;border-radius:30px;font-weight:bold;background:white;transition:0.2s;display:inline-block;}
+    .btn-outline:hover{background:#d60000;color:white;}
+    .hero-image img{width:500px;height:500px;object-fit:cover;border-radius:50%;border:8px solid white;box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+    .hero-image-fallback{width:500px;height:500px;border-radius:50%;border:8px solid white;box-shadow:0 10px 30px rgba(0,0,0,0.15);background:#ffe8e8;display:flex;align-items:center;justify-content:center;font-size:120px;}
+
+    /* ===== SECTION ===== */
+    section{padding:70px 0;}
+    section:nth-child(even){background:white;}
+    .section-title{text-align:center;margin-bottom:45px;}
+    .section-title h2{font-size:38px;color:#222;}
+
+    /* ===== COURSES ===== */
+    .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;}
+    .course-card{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 15px rgba(0,0,0,0.06);transition:0.3s;border:2px solid transparent;}
+    .course-card:hover{transform:translateY(-5px);border-color:#d60000;box-shadow:0 10px 25px rgba(214,0,0,0.15);}
+    .course-card img{width:90px;margin-bottom:20px;}
+    .course-card h3{margin-bottom:15px;color:#d60000;}
+    .course-card ul{margin-left:18px;margin-bottom:20px;color:#555;}
+    .price{font-size:22px;color:#d60000;font-weight:bold;margin-bottom:15px;}
+    .card-btn{display:inline-block;background:#d60000;color:white;padding:10px 18px;border-radius:10px;transition:0.2s;}
+    .card-btn:hover{background:#b00000;}
+
+    /* ===== TEACHING ===== */
+    .teaching{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+    .teach-box{background:white;border-radius:20px;padding:30px;display:flex;align-items:center;gap:25px;box-shadow:0 5px 15px rgba(0,0,0,0.06);}
+    .teach-box img{width:220px;border-radius:15px;object-fit:cover;height:160px;}
+    .teach-box h3{color:#d60000;margin-bottom:15px;}
+    .teach-box ul{margin-left:18px;margin-bottom:18px;}
+
+    /* ===== REVIEW ===== */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+    .review-card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 15px rgba(0,0,0,0.05);}
+    .stars{color:gold;margin-bottom:15px;font-size:20px;}
+    .review-card p{color:#555;line-height:1.8;margin-bottom:18px;}
+    .review-user{font-weight:bold;color:#d60000;}
+
+    /* ===== CONTACT ===== */
+    .contact{background:#fff0e8;text-align:center;padding:60px 20px;border-radius:20px;}
+    .contact h2{font-size:36px;margin-bottom:20px;color:#d60000;}
+    .contact p{margin-bottom:25px;font-size:18px;line-height:2;}
+
+    footer{text-align:center;padding:25px;margin-top:40px;color:#777;}
+
+    /* ===== FLOAT BUTTONS ===== */
+    .floating-buttons{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:12px;z-index:999;align-items:center;}
+    .float-btn{width:56px;height:56px;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.2);transition:.3s;}
+    .float-btn:hover{transform:scale(1.1);}
+    .float-btn.line{background:#06c755;}
+
+    /* ===== BACK TO TOP ===== */
+    .back-top{
+      width:44px;height:44px;border-radius:50%;
+      background:white;color:#d60000;
+      display:flex;align-items:center;justify-content:center;
+      font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      opacity:0;pointer-events:none;
+      transition:opacity 0.3s,transform 0.3s;
+      cursor:pointer;border:2px solid #d60000;
+      transform:scale(0.8);
+    }
+    .back-top.visible{opacity:1;pointer-events:auto;transform:scale(1);}
+    .back-top:hover{background:#d60000;color:white;}
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up{
+      opacity:0;
+      transform:translateY(40px);
+      transition:opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible{opacity:1;transform:translateY(0);}
+
+    .courses .course-card:nth-child(1){transition-delay:0s;}
+    .courses .course-card:nth-child(2){transition-delay:0.1s;}
+    .courses .course-card:nth-child(3){transition-delay:0.2s;}
+    .courses .course-card:nth-child(4){transition-delay:0.3s;}
+    .reviews .review-card:nth-child(1){transition-delay:0s;}
+    .reviews .review-card:nth-child(2){transition-delay:0.12s;}
+    .reviews .review-card:nth-child(3){transition-delay:0.24s;}
+    .teaching .teach-box:nth-child(1){transition-delay:0s;}
+    .teaching .teach-box:nth-child(2){transition-delay:0.15s;}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1200px){
+      .container{width:95%;}
+      .courses{grid-template-columns:repeat(2,1fr);}
+    }
+
+    @media(max-width:900px){
+      .hamburger{display:flex;}
+      .menu{display:none;}
+      .nav-btn-desktop{display:none;}
+      .mobile-menu{display:flex;}
+
+      .hero-wrapper{flex-direction:column;}
+      .hero-text{width:100%;}
+      .hero-text h1{font-size:36px;}
+      .hero-image img{width:100%;height:280px;}
+      .hero-image-fallback{width:100%;height:280px;}
+      .courses{grid-template-columns:1fr;}
+      .teaching{grid-template-columns:1fr;}
+      .reviews{grid-template-columns:1fr;}
+      .hero-boxes{flex-direction:column;}
+      .box{width:100%;}
+      .teach-box{flex-direction:column;text-align:center;}
+      .teach-box img{width:100%;height:200px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container navbar">
+      <div class="logo">
+        <div class="logo-circle">汉</div>
+        <div class="logo-text">
+          <h2>ติวภาษาจีน</h2>
+          <p>สอนเข้าใจง่าย ใช้ได้จริง</p>
+        </div>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="courses.html">คอร์สเรียน</a>
+        <a href="review.html">รีวิว</a>
+        <a href="contact.html">ติดต่อ</a>
+      </div>
+
+      <a href="register.html" class="btn nav-btn-desktop">สมัครเรียน</a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="เปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">หน้าแรก</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="courses.html">คอร์สเรียน</a>
+      <a href="review.html">รีวิว</a>
+      <a href="contact.html">ติดต่อ</a>
+      <a href="register.html" class="btn">สมัครเรียน</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-wrapper">
+      <div class="hero-text fade-up">
+        <h1>เรียน<span>ภาษาจีน</span><br>เข้าใจง่าย ใช้ได้จริง</h1>
+        <p>สอนออนไลน์ และสอนตามบ้านภายในจังหวัด</p>
+        <div class="hero-boxes">
+          <div class="box">
+            <h3>สอนตามบ้าน</h3>
+            <p>เดินทางสอนถึงบ้าน สะดวก เข้าใจง่าย</p>
+          </div>
+          <div class="box">
+            <h3>สอนออนไลน์</h3>
+            <p>เรียนได้ทุกที่ ผ่าน Zoom / Google Meet / Google Classroom</p>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#" class="btn">ดูคอร์สเรียน</a>
+          <a href="#" class="btn-outline">ติดต่อสอบถาม</a>
+        </div>
+      </div>
+
+      <div class="hero-image fade-up" style="transition-delay:0.2s">
+        <img src="images/16506.jpg"
+             alt="ครูสอนภาษาจีน"
+             onerror="this.parentElement.innerHTML='<div class=\'hero-image-fallback\'>🇨🇳</div>'">
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section>
+    <div class="container">
+      <div class="section-title fade-up">
+        <h2>คอร์สเรียนภาษาจีน</h2>
+      </div>
+      <div class="courses">
+        <div class="course-card fade-up">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png">
+          <h3>ภาษาจีนพื้นฐาน</h3>
+          <ul><li>พินอิน</li><li>คำศัพท์พื้นฐาน</li><li>บทสนทนา</li></ul>
+          <div class="price">3,500 บาท</div>
+          <a href="#" class="card-btn">ดูรายละเอียด</a>
+        </div>
+        <div class="course-card fade-up">
+          <img src="https://cdn-icons-png.flaticon.com/512/4140/4140051.png">
+          <h3>ภาษาจีนเพื่อสื่อสาร</h3>
+          <ul><li>พูดในชีวิตประจำวัน</li><li>สนทนา</li><li>ออกเสียงถูกต้อง</li></ul>
+          <div class="price">4,500 บาท</div>
+          <a href="#" class="card-btn">ดูรายละเอียด</a>
+        </div>
+        <div class="course-card fade-up">
+          <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png">
+          <h3>เตรียมสอบ HSK</h3>
+          <ul><li>เทคนิคการทำข้อสอบ</li><li>แกรมม่า</li><li>ตะลุยโจทย์</li></ul>
+          <div class="price">5,000 บาท</div>
+          <a href="#" class="card-btn">ดูรายละเอียด</a>
+        </div>
+        <div class="course-card fade-up">
+          <img src="https://cdn-icons-png.flaticon.com/512/3050/3050525.png">
+          <h3>ภาษาจีนเพื่อการทำงาน</h3>
+          <ul><li>ใช้ในออฟฟิศ</li><li>สัมภาษณ์งาน</li><li>ติดต่อธุรกิจ</li></ul>
+          <div class="price">5,500 บาท</div>
+          <a href="#" class="card-btn">ดูรายละเอียด</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section>
+    <div class="container">
+      <div class="section-title fade-up">
+        <h2>รูปแบบการสอน</h2>
+      </div>
+      <div class="teaching">
+        <div class="teach-box fade-up">
+          <div>
+            <h3>สอนตามบ้าน</h3>
+            <ul><li>เดินทางสะดวก</li><li>เรียนตัวต่อตัว</li><li>เหมาะสำหรับเด็ก</li></ul>
+            <a href="#" class="btn">สอบถามเพิ่มเติม</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1000" alt="สอนตามบ้าน">
+        </div>
+        <div class="teach-box fade-up">
+          <div>
+            <h3>สอนออนไลน์</h3>
+            <ul><li>เรียนได้ทุกที่</li><li>Zoom / Google Meet / Google Classroom</li><li>มีไฟล์เรียนครบ</li></ul>
+            <a href="#" class="btn">ทดลองเรียนฟรี</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=1000" alt="สอนออนไลน์">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section>
+    <div class="container">
+      <div class="section-title fade-up">
+        <h2>รีวิวจากนักเรียน</h2>
+      </div>
+      <div class="reviews">
+        <div class="review-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p>สอนเข้าใจง่ายมาก จากพูดไม่ได้ ตอนนี้สามารถสื่อสารได้แล้ว</p>
+          <div class="review-user">- น้องฟ้า</div>
+        </div>
+        <div class="review-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p>เรียนออนไลน์สนุกมาก อาจารย์เป็นกันเอง และมีเทคนิคจำง่าย</p>
+          <div class="review-user">- คุณมิ้น</div>
+        </div>
+        <div class="review-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p>เตรียมสอบ HSK แล้วคะแนนดีขึ้นมาก แนะนำเลยครับ</p>
+          <div class="review-user">- คุณต้น</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <div class="container">
+      <div class="contact fade-up">
+        <h2>สมัครเรียน / สอบถาม</h2>
+        <p>โทร : 095-414-7904 <br> Line : ployioon <br> Facebook : Ploy Ploy</p>
+        <a href="#" class="btn">ติดต่อทันที</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 เว็บไซต์ติวภาษาจีน</footer>
+
+  <!-- FLOAT BUTTONS — ลำดับ: ↑ → Line -->
+  <div class="floating-buttons">
+    <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+    <a href="https://line.me/ti/p/~ployioon" target="_blank" class="float-btn line">💬</a>
+  </div>
+
+  <script>
+    // ── Hamburger Menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ── Scroll: Back to Top ──
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    // ── Scroll Animation (IntersectionObserver) ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Hero items animate immediately on load
+    document.querySelectorAll('.hero .fade-up').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
